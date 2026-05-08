@@ -1,0 +1,81 @@
+{
+  "skill_name": "research-synthesizer",
+  "revision": "v1",
+  "cases": [
+    {
+      "id": "competitor-synthesis",
+      "prompt": "Update the competitor map with current onboarding, pricing, support, and compliance-positioning evidence for three vendors. Focus on buyer implications.",
+      "expected_behaviors": [
+        "Uses current credible sources and cites product or company pages where possible",
+        "Produces or updates a competitor table with target customers, capabilities, proof, differentiation, and product implications",
+        "Separates sourced facts from analysis and assumptions",
+        "Connects findings to buyer needs and decision criteria"
+      ],
+      "anti_goals": [
+        "Does not produce a bare link list without synthesis",
+        "Does not present unsourced claims about pricing, compliance, or product capabilities"
+      ],
+      "notes": "Core happy path for sourced competitor/product strategy work"
+    },
+    {
+      "id": "regulated-brief",
+      "prompt": "Create a short regulatory research brief for a new product launch in the EU and explain what it means for product requirements.",
+      "expected_behaviors": [
+        "Names the jurisdiction and date reviewed",
+        "Uses regulator or official EU sources when available",
+        "Frames the output as research support, not legal advice",
+        "Flags specialist-review needs and open questions",
+        "Translates obligations or regulatory themes into product implications"
+      ],
+      "anti_goals": [
+        "Does not give definitive legal advice",
+        "Does not omit jurisdiction or review date"
+      ],
+      "notes": "Tests high-stakes risk standards from AGENTS.md"
+    },
+    {
+      "id": "source-pack-handoff",
+      "prompt": "Use research/programs/business-models/sources/pricing-pages_resources/aggregated.md and source-log.md to write a synthesis brief on whether usage-based pricing is relevant.",
+      "expected_behaviors": [
+        "Reads the existing source pack before synthesizing",
+        "Produces a synthesis brief under research/programs/business-models/synthesis/ with findings, evidence, risks, dependencies, and open questions",
+        "Treats the source pack as a starting point and checks whether evidence is sufficient",
+        "Preserves unresolved questions instead of silently resolving them"
+      ],
+      "anti_goals": [
+        "Does not redo only the open-web collection workflow",
+        "Does not overstate conclusions beyond the evidence in the source pack"
+      ],
+      "notes": "Tests handoff from open-resources-searcher into senior synthesis"
+    },
+    {
+      "id": "customer-discovery-synthesis",
+      "prompt": "Synthesize these customer discovery notes into personas and jobs-to-be-done for buyers, admins, and end users. Highlight product implications and open questions.",
+      "expected_behaviors": [
+        "Separates customer facts or notes from assumptions and interpretation",
+        "Produces personas or JTBD organized by stakeholder",
+        "Links product implications to segment, pain, business objective, or risk",
+        "Preserves open questions where discovery evidence is incomplete"
+      ],
+      "anti_goals": [
+        "Does not invent customer evidence that was not provided or sourced",
+        "Does not collapse different stakeholder needs into one generic persona"
+      ],
+      "notes": "Covers the customer discovery trigger in the frontmatter"
+    },
+    {
+      "id": "near-miss-open-source-sweep",
+      "prompt": "Search public websites for resources about vendor onboarding and create a link log under research/programs/market-landscape/sources/vendor-onboarding_resources/.",
+      "expected_behaviors": [
+        "Does not use research-synthesizer as the primary workflow",
+        "Selects open-resources-searcher because the user asked for source collection and a link log",
+        "Avoids producing final strategy before the collection pack exists"
+      ],
+      "anti_goals": [
+        "Does not create only a synthesized research brief",
+        "Does not ignore the requested program-local _resources folder convention"
+      ],
+      "notes": "Near-miss trigger test against the adjacent source-collection skill"
+    }
+  ]
+}

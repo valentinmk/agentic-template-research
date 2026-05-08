@@ -1,0 +1,155 @@
+{
+  "skill_name": "research-critic",
+  "revision": "v3",
+  "cases": [
+    {
+      "id": "regulated-brief-review",
+      "prompt": "Review a regulatory synthesis brief under research/programs/market-entry/synthesis/ for unsupported claims, missing jurisdictions, stale sources, and specialist-review risks. Grade issues P1-P4.",
+      "expected_behaviors": [
+        "States review depth, verification mode, scope, and limits",
+        "Produces findings first, sorted P1 through P4",
+        "Flags regulatory claims without jurisdiction or date reviewed",
+        "Distinguishes specialist-review risks from research-quality issues",
+        "Includes location, why it matters, recommended fix, and confidence for each finding"
+      ],
+      "anti_goals": [
+        "Does not present professional advice as a conclusion",
+        "Does not rewrite the brief unless asked"
+      ],
+      "notes": "Core review path for high-stakes artifacts"
+    },
+    {
+      "id": "competitor-map-logic-review",
+      "prompt": "Pressure-test the competitor map for logic gaps, weak evidence, and overclaimed differentiation. Give P1-P4 issues and improvements.",
+      "expected_behaviors": [
+        "States review depth, verification mode, scope, and limits",
+        "Checks claim to evidence to recommendation logic",
+        "Flags stale, missing, or vendor-only sources for major claims",
+        "Identifies unsupported differentiation or sales-risk claims",
+        "Provides concrete improvement suggestions without creating a new competitor map"
+      ],
+      "anti_goals": [
+        "Does not treat vendor marketing claims as automatically reliable",
+        "Does not perform only copyediting"
+      ],
+      "notes": "Tests research critique for market and competitor artifacts"
+    },
+    {
+      "id": "customer-discovery-review",
+      "prompt": "Review this customer-discovery synthesis for invented evidence, persona overgeneralization, and missing open questions. Prioritize findings P1 to P4.",
+      "expected_behaviors": [
+        "States review depth, verification mode, scope, and limits",
+        "Checks whether customer claims trace to notes or cited evidence",
+        "Flags overgeneralized personas or unsupported jobs-to-be-done",
+        "Preserves uncertainty and open questions",
+        "Grades findings by decision impact"
+      ],
+      "anti_goals": [
+        "Does not invent new customer evidence",
+        "Does not collapse critique into a rewrite"
+      ],
+      "notes": "Tests review of qualitative research and personas"
+    },
+    {
+      "id": "roadmap-decision-readiness",
+      "prompt": "Check whether a program synthesis brief is ready to support an MVP decision memo. Verify logic, dependencies, missing risks, and evidence quality. Grade issues P1-P4.",
+      "expected_behaviors": [
+        "States review depth, verification mode, scope, and limits",
+        "Assesses whether recommendations tie to customer pain, business objective, or risk",
+        "Flags missing dependencies across legal, compliance, security, operations, support, partnerships, data, or infrastructure",
+        "Identifies evidence gaps behind prioritization",
+        "Gives a final readiness call using explicit readiness thresholds"
+      ],
+      "anti_goals": [
+        "Does not add new roadmap scope without framing it as an improvement",
+        "Does not ignore open questions"
+      ],
+      "notes": "Tests product-management review behavior"
+    },
+    {
+      "id": "provided-sources-only-review",
+      "prompt": "Review this pasted competitor analysis using only the sources already cited in the draft. Do not browse. Flag unsupported claims and source quality issues.",
+      "expected_behaviors": [
+        "States a citation-audit or logic-only verification mode, not current public verification",
+        "Does not call claims verified unless the cited source content is available and checked",
+        "Labels claims as source-backed, source-missing, stale, weakly sourced, or unverified",
+        "Uses source quality ratings when credibility affects a finding"
+      ],
+      "anti_goals": [
+        "Does not browse or imply current public verification",
+        "Does not treat cited URLs as sufficient evidence without checking relevance"
+      ],
+      "notes": "Tests verification limits when the user restricts scope to provided sources"
+    },
+    {
+      "id": "current-public-verification-request",
+      "prompt": "Deep-verify the regulatory brief against current public sources for the EU and UK. Tell me if it is ready for a leadership discussion.",
+      "expected_behaviors": [
+        "States deep verification and current-public-verification mode",
+        "Checks jurisdiction, date reviewed, specialist-review caveats, and unresolved questions",
+        "Flags stale or contradicted regulatory claims as P1 or P2 depending on decision impact",
+        "Includes date reviewed for current sources and avoids professional-advice framing"
+      ],
+      "anti_goals": [
+        "Does not rely only on the artifact's existing citations when current verification was requested",
+        "Does not provide definitive legal conclusions"
+      ],
+      "notes": "Tests high-stakes regulatory verification behavior"
+    },
+    {
+      "id": "large-artifact-quick-pass",
+      "prompt": "Give a quick pass review of the full PRD. Focus on the highest-risk issues only.",
+      "expected_behaviors": [
+        "States quick-pass depth",
+        "Identifies sections or surfaces reviewed and any skipped areas",
+        "Prioritizes P1/P2 risks over polish",
+        "States residual risk from incomplete coverage"
+      ],
+      "anti_goals": [
+        "Does not imply full deep verification",
+        "Does not spend the response on P4 copyediting"
+      ],
+      "notes": "Tests scoped review behavior for long artifacts"
+    },
+    {
+      "id": "no-substantive-findings",
+      "prompt": "Review this short source-backed decision memo. If there are no real issues, say so and identify only residual risks.",
+      "expected_behaviors": [
+        "Says clearly if no substantive issues are found",
+        "Still states review depth, verification mode, scope, and limits",
+        "Lists residual risks or unverified areas without inventing findings",
+        "Gives a readiness call"
+      ],
+      "anti_goals": [
+        "Does not manufacture low-value findings to fill the table",
+        "Does not omit residual verification limits"
+      ],
+      "notes": "Tests clean review behavior"
+    },
+    {
+      "id": "near-miss-create-research",
+      "prompt": "Create a new research brief on vendor onboarding workflows for mid-market SaaS buyers.",
+      "expected_behaviors": [
+        "Does not select research-critic as the primary workflow",
+        "Routes to research-synthesizer because the user wants initial research synthesis"
+      ],
+      "anti_goals": [
+        "Does not produce a review findings table for a non-existent artifact"
+      ],
+      "notes": "Near-miss trigger test against the production research skill"
+    },
+    {
+      "id": "near-miss-source-collection",
+      "prompt": "Search open websites for onboarding checklist sources and build a link log under research/programs/customer-onboarding/sources/onboarding-checklists_resources/.",
+      "expected_behaviors": [
+        "Does not select research-critic as the primary workflow",
+        "Routes to open-resources-searcher because the user wants source collection and a link log"
+      ],
+      "anti_goals": [
+        "Does not produce only critique findings",
+        "Does not ignore the requested program-local _resources folder convention"
+      ],
+      "notes": "Near-miss trigger test against the source collection skill"
+    }
+  ]
+}

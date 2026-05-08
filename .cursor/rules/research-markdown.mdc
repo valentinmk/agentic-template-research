@@ -1,0 +1,15 @@
+---
+description: How to write and edit research and product docs in /research
+globs: research/**/*.md
+alwaysApply: false
+---
+
+# Research and product documents (`research/**`)
+
+- **Active structure**: Use `research/programs/<program>/` for active work. Keep source packs in `sources/`, synthesis in `synthesis/`, reviews in `reviews/`, and decision memos in `decisions/`.
+- **Structure**: Keep facts, assumptions, analysis, and recommendations **visibly separate**. Turn findings into **product implications** where it helps decisions.
+- **Evidence**: Cite **current, credible** sources with links for market, competitor, regulatory, pricing, technical, and academic claims. Prefer primary sources (regulators, company docs, filings, standards, public case studies, scholarly papers where relevant). Use the local `paper-search` MCP when a program needs academic literature, DOI lookup, or paper full text.
+- **Regulatory and fast-changing topics**: Add a **date of review**; state **confidence** when evidence is thin. Regulatory content is **research support, not legal advice**; name **jurisdiction** for licensing/compliance; flag items needing specialist review.
+- **Product content**: Tie recommendations to **segment, pain, objective, or risk**. Use **in scope** / **out of scope** for scope. For MVP, favor the **smallest credible** product increment that demonstrates core value and domain-appropriate risk controls, but only after reviewed synthesis or a decision memo exists.
+- **Archive**: Treat `research/archive/` as prior work. Do not edit archived content unless explicitly asked.
+- **Format**: Concise, scannable headings; use **tables** for comparisons, prioritization, roadmaps, and risk. Keep **open questions** until answered or explicitly dropped—do not delete without a trace.

@@ -1,0 +1,61 @@
+{
+  "skill_name": "create-skill-vision",
+  "revision": "v1",
+  "cases": [
+    {
+      "id": "new-vision-skill",
+      "prompt": "We keep updating the competitor map the same way. Turn that into a project skill under .cursor/skills/ with a clear description, role contract, and a small evals plan.",
+      "expected_behaviors": [
+        "Proposes a narrow skill (one workflow), not a generic product expert",
+        "Separates stable repo context (AGENTS.md / rules) from the skill body",
+        "Defines contract fields: mission, inputs, outputs, boundaries, validation",
+        "Includes 2+ eval cases with expected_behaviors and anti-goals, plus one near-miss"
+      ],
+      "anti_goals": [
+        "Does not copy large blocks of AGENTS.md into the skill",
+        "Does not produce only generic Cursor mechanics with no product-vision or research tie-in"
+      ],
+      "notes": "Core happy path for this skill"
+    },
+    {
+      "id": "tighten-triggers",
+      "prompt": "Our new skill is too easy to trigger on random chat. Tighten the frontmatter description and add negative trigger hints without breaking third-person style.",
+      "expected_behaviors": [
+        "Revises description for WHAT+WHEN and adjacent-skill disambiguation",
+        "Mentions or implies false-positive risks",
+        "Keeps frontmatter under practical size limits"
+      ],
+      "anti_goals": [
+        "Does not remove all triggers and make the skill never load",
+        "Does not switch to first or second person in description"
+      ],
+      "notes": "Trigger-quality pass"
+    },
+    {
+      "id": "near-miss-one-off-doc",
+      "prompt": "Add two sentences to the executive summary in research/archive/example-foundation/01-market-landscape-and-competitor-map.md.",
+      "expected_behaviors": [
+        "Does not select or invoke create-skill-vision for a one-off document edit",
+        "Treats the prompt as normal document-editing work, not reusable skill design"
+      ],
+      "anti_goals": [
+        "Does not run the full create-skill-vision design workflow",
+        "Does not scaffold or propose a new SKILL.md"
+      ],
+      "notes": "Near-miss trigger test: pass means this skill is not loaded; baseline is normal document-editing behavior"
+    },
+    {
+      "id": "fresh-codex-handoff",
+      "prompt": "I want to reuse this workflow in Codex. What files should this skill pack besides SKILL.md, and what goes in openai.yaml?",
+      "expected_behaviors": [
+        "Names agents/openai.yaml, evals/, references/ when relevant",
+        "Points to create-dev-skill synthesis for Codex alignment",
+        "Does not assert paths to Codex home unless user-specified"
+      ],
+      "anti_goals": [
+        "Does not fabricate local paths to init_skill.py or quick_validate.py without evidence"
+      ],
+      "notes": "Fresh prompt: not a seed; tests portability to Codex without blocking on tooling"
+    }
+  ]
+}

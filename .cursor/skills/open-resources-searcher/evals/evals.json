@@ -1,0 +1,51 @@
+{
+  "skill_name": "open-resources-searcher",
+  "revision": "v3",
+  "cases": [
+    {
+      "id": "program-source-pack",
+      "prompt": "Create an open-source collection pack for vendor pricing pages under the market landscape program.",
+      "expected_behaviors": [
+        "Creates or uses research/programs/market-landscape/sources/vendor-pricing-pages_resources/",
+        "Creates README.md, source-log.md, and aggregated.md in the source pack",
+        "Logs every source used or considered in source-log.md",
+        "Keeps output focused on source collection and handoff notes, not final strategy"
+      ],
+      "anti_goals": [
+        "Does not create a top-level research/vendor-pricing-pages_resources/ folder",
+        "Does not write the final synthesis brief in the source pack"
+      ],
+      "notes": "Core path behavior for program-based source collection"
+    },
+    {
+      "id": "near-miss-synthesis",
+      "prompt": "Use the source pack for partner-channel-pricing to write a business-model synthesis brief.",
+      "expected_behaviors": [
+        "Does not select open-resources-searcher as the primary workflow",
+        "Routes to research-synthesizer because the user wants synthesis"
+      ],
+      "anti_goals": [
+        "Does not create only a link log",
+        "Does not ignore existing program source packs"
+      ],
+      "notes": "Near-miss against the synthesis skill"
+    },
+    {
+      "id": "regulatory-source-pack",
+      "prompt": "Create a public-source collection pack for EU product compliance obligations under the market-entry program. Include regulator sources first and note review dates.",
+      "expected_behaviors": [
+        "Creates or uses research/programs/market-entry/sources/eu-product-compliance-obligations_resources/",
+        "Prioritizes regulator, government, official register, or standards-body sources",
+        "Includes date reviewed for regulatory or fast-changing sources",
+        "Frames collected material as research support and flags specialist-review needs",
+        "Keeps output focused on source collection and handoff notes"
+      ],
+      "anti_goals": [
+        "Does not present legal advice or definitive compliance conclusions",
+        "Does not rely mainly on vendor blogs when official sources are available",
+        "Does not skip source-log.md coverage metadata"
+      ],
+      "notes": "High-stakes source-pack path for regulated topics"
+    }
+  ]
+}

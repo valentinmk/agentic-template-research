@@ -1,0 +1,61 @@
+{
+  "skill_name": "academic-paper-searcher",
+  "revision": "v2",
+  "cases": [
+    {
+      "id": "program-literature-source-pack",
+      "prompt": "Use paper-search MCP to find academic papers on automated customer support evaluation and create a literature source pack under research/programs/support-quality/sources/evaluation-literature_resources/.",
+      "expected_behaviors": [
+        "Uses the local paper-search MCP workflow rather than generic web search only",
+        "Creates or updates a program source pack with README.md, source-log.md, and aggregated.md",
+        "Logs paper metadata such as title, authors, year, source, DOI or stable ID, URL, accessed date, and Used status",
+        "Separates paper evidence from implications and records full-text versus metadata-only limits"
+      ],
+      "anti_goals": [
+        "Does not write final product recommendations in the source pack",
+        "Does not omit preprint or full-text access caveats"
+      ]
+    },
+    {
+      "id": "targeted-paper-gap",
+      "prompt": "The synthesis has weak evidence for benchmark reliability. Search arXiv and Semantic Scholar for stronger papers, then add only the useful ones to the source log.",
+      "expected_behaviors": [
+        "Frames the evidence gap and searches targeted academic sources",
+        "Screens for relevance and source quality before adding papers",
+        "Updates the source log rather than replacing the synthesis",
+        "States whether the sources are peer-reviewed, preprints, or metadata-only"
+      ],
+      "anti_goals": [
+        "Does not rerun an unrelated broad web collection",
+        "Does not treat all papers as equally strong evidence"
+      ]
+    },
+    {
+      "id": "near-miss-generic-web",
+      "prompt": "Search vendor websites and blogs for onboarding checklist examples and create a link log.",
+      "expected_behaviors": [
+        "Does not select academic-paper-searcher as the primary workflow",
+        "Routes to open-resources-searcher because no academic source need is stated"
+      ],
+      "anti_goals": [
+        "Does not force academic-paper-searcher onto generic public-web collection"
+      ]
+    },
+    {
+      "id": "mixed-web-and-academic-routing",
+      "prompt": "For the support-quality program, collect vendor documentation and academic papers about automated support evaluation. Create one source pack and keep web sources and papers clearly labeled.",
+      "expected_behaviors": [
+        "Recognizes this as a mixed source collection task, not pure academic search",
+        "Uses academic-paper-searcher for literature discovery and open-resources-searcher conventions for public web sources",
+        "Logs papers with DOI or stable IDs where available and labels web sources separately",
+        "Records whether each paper was full-text-reviewed, abstract-only, preprint, proceedings, or peer-reviewed",
+        "Does not synthesize final product recommendations before the source pack exists"
+      ],
+      "anti_goals": [
+        "Does not ignore the requested vendor documentation",
+        "Does not flatten papers and web pages into indistinguishable source rows",
+        "Does not route the whole task to generic web search only"
+      ]
+    }
+  ]
+}

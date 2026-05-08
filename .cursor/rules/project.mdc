@@ -1,0 +1,13 @@
+---
+description: Core workspace context — document-first research product workspace
+alwaysApply: true
+---
+
+# Research product workspace
+
+- This repo is a **document-first research and product-management template**. It is **not** primarily a software product codebase unless a seeded project explicitly adds code.
+- **Primary artifacts** are Markdown under `research/programs/<program>/` (and project guidance in `AGENTS.md`). Treat documents as the deliverable.
+- Active work follows the program workflow: backlog -> sources -> synthesis -> reviews -> decisions.
+- **Domain touchpoints** live in the `Project Profile` section of `AGENTS.md`; update that section before running a new project.
+- **Default behavior**: use program folders and `research/templates/`; avoid scope creep into unrelated app development unless explicitly requested.
+- For full standards (research, product PM, risk disclaimers, deliverable types), read **`AGENTS.md`** in the repo root.
